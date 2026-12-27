@@ -1,60 +1,132 @@
 # Annapoorani Mess
 
-Restaurant landing page using React, Vite, GSAP/ScrollTrigger, Lenis, and an Express API. The enquiry API sends email through SMTP. It does not use MongoDB or store submissions.
+> A warm, story-led website for Annapoorani Mess, a Chettinad-style restaurant in Madurai.
 
-## Project structure
+The site brings the restaurant’s food, cooks, history, daily menu, and catering services together in a responsive single-page experience. Visitors can explore the sections and send a function or bulk-order enquiry directly to the mess by email.
+
+---
+
+## Features
+
+- Responsive landing page with a rotating food-photo hero
+- About, cooks, breakfast and dinner menu, history timeline, and catering sections
+- Scroll-driven motion built with GSAP and ScrollTrigger, with smooth scrolling from Lenis
+- Eight catering cards for weddings, family functions, festivals, housewarmings, corporate events, temple and community events, school and college events, and other occasions
+- Enquiry form with server-side validation and SMTP email delivery
+- Vercel deployment configuration for the website and API
+
+---
+
+## Repository Structure
 
 ```text
-client/
-  public/images/       JPG hero, owner, and individual cook placeholders
-  src/
-    sections/Hero.jsx  Five-second image carousel
-    hooks/             GSAP, ScrollTrigger, and Lenis lifecycle
-    App.jsx            Page sections and enquiry form
-    main.jsx           React entry point
-    styles.css         Responsive styles
-  vite.config.js       Vite dev server and API proxy
-server/
-  src/server.js        Express API and SMTP mail delivery
-package.json           Workspace scripts and dependencies
-.env.example           SMTP configuration template
+annapoorani-mess/
+├── README.md
+├── package.json
+├── vercel.json             # Vercel build, assets, and SPA routing
+├── api/                    # Vercel serverless API entry points
+│   ├── enquiries.js
+│   └── health.js
+├── client/
+│   ├── public/images/      # Hero, menu, cook, function, and year photos
+│   ├── src/
+│   │   ├── components/     # Shared React components
+│   │   ├── hooks/          # GSAP, ScrollTrigger, and Lenis setup
+│   │   ├── sections/       # Hero section
+│   │   ├── App.jsx         # Page sections and enquiry form
+│   │   ├── main.jsx        # React entry point
+│   │   └── styles.css      # Site styles and responsive layouts
+│   └── vite.config.js
+└── server/
+    └── src/server.js       # Express API and SMTP email delivery
 ```
 
-## Run locally
+---
 
-Use Node.js 20.19+ or 22.12+.
+## Prerequisites
 
-1. In the project folder, install packages:
+- **Node.js:** 20.19+ or 22.12+
+- **npm**
+- An SMTP account for delivering enquiry emails
 
-   ```powershell
-   npm install
-   ```
+---
 
-2. Copy `.env.example` to `.env` and fill in SMTP credentials and the destination address.
-3. Start the frontend and API together:
+## Getting Started
 
-   ```powershell
-   npm run dev
-   ```
+### 1. Install dependencies
 
-4. Open [http://localhost:5173](http://localhost:5173).
+From the repository root:
 
-Vite proxies `/api` requests to the Express server on port 5000. Use the SMTP host, username, and password supplied by your email provider. For Gmail, use an app password rather than your normal account password. Keep `.env` private; it is ignored by Git.
+```bash
+npm install
+```
 
-## Enquiries
+### 2. Configure email
 
-The form posts to `POST /api/enquiries`. The server validates the fields and sends the message to `MAIL_TO` using Nodemailer. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, and `MAIL_TO` in `.env`. No database is needed.
+Copy `.env.example` to `.env` and enter the SMTP details for your email provider:
 
-## Build
+```env
+PORT=5000
+CLIENT_URL=http://localhost:5173
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_USER=your-smtp-username
+SMTP_PASS=your-smtp-password
+MAIL_FROM=website@your-domain.com
+MAIL_TO=restaurant-inbox@example.com
+```
 
-```powershell
+For Gmail, use an app password. Keep `.env` private; it is excluded from Git. For Vercel, add the SMTP values in the project’s Environment Variables settings instead of uploading an `.env` file.
+
+### 3. Start the development servers
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173). Vite serves the React app and proxies `/api` requests to the Express server on port `5000`.
+
+---
+
+## Enquiry API
+
+The form sends a `POST` request to `/api/enquiries`. The Express API validates the submitted name, phone number, and details, then uses Nodemailer and the configured SMTP account to email the enquiry to `MAIL_TO`. Submissions are emailed directly; the project does not use a database to store them.
+
+The health endpoint is available at `GET /api/health`.
+
+Required email environment variables: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, and `MAIL_TO`.
+
+---
+
+## Build and Run in Production
+
+Create the optimized client build:
+
+```bash
 npm run build
 ```
 
-Set `NODE_ENV=production` and the same mail settings before running `npm start`; Express then serves the built client and enquiry API from one process.
+To run the built site and API together with Express, configure the production environment variables and start the server:
 
-Replace the two cook portraits separately in `client/public/images/cook-01.jpg` and `client/public/images/cook-02.jpg`. Keep the same filenames so the page picks up the photos without code changes.
+```bash
+npm start
+```
 
-The eight hero image placeholders are JPG files in `client/public/images/`, named `hero-slide-01.jpg` through `hero-slide-08.jpg`. Replace them with landscape restaurant photos using the same filenames. The carousel advances every seven seconds; previous and next arrows sit at the bottom right of the image area.
+For Vercel, `vercel.json` builds the client into `dist/client` and routes API requests through the serverless entry points in `api/`. Configure the SMTP environment variables in Vercel before testing form submissions.
 
-Each catering card has an image placeholder in `client/public/images/functions/`: `weddings.jpg`, `family-functions.jpg`, `festivals.jpg`, `house-warming.jpg`, and `any-occasion.jpg`. Replace each file with its matching event photo using the same filename.
+---
+
+## Replacing Images
+
+Replace image files while keeping their current names and formats so the existing references continue to work:
+
+| Images | Location |
+| --- | --- |
+| Hero carousel (`hero-slide-01` to `hero-slide-08`) | `client/public/images/` |
+| Owner portrait | `client/public/images/mess-owner.png` |
+| Cook portraits | `client/public/images/cook-01.jpg` and `cook-02.jpg` |
+| Breakfast and dinner menu photos | `client/public/images/menu/breakfast.png` and `dinner.png` |
+| Catering cards | `client/public/images/functions/` |
+| Year timeline (`year-2007.jpg` to `year-2025.jpg`) | `client/public/images/years/` |
+
+Use landscape images for the hero and catering cards, and portrait images for the cook photos. The year timeline currently has one image for each year from 2007 through 2025.
