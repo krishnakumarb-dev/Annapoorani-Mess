@@ -6,14 +6,14 @@ import SmartImage from './components/SmartImage.jsx';
 import useSiteAnimations from './hooks/useSiteAnimations.js';
 
 const occasions = [
-  ['Weddings', 'Breakfast and dinner for the whole family and guests.', 'weddings.webp', 70],
-  ['Family functions', 'Birthdays, baby showers and ear piercing ceremonies.', 'family-functions.webp', 76],
-  ['Festivals', 'Pongal, Deepavali and temple events cooked in bulk.', 'festivals.jpg', 64],
-  ['Housewarming', 'Fresh, hot food delivered to your doorstep in Madurai.', 'house-warming.webp', 72],
-  ['Corporate events', 'Fresh meals prepared in bulk for meetings, teams and workplace events.', 'corporate-events.webp', 70],
-  ['Temples & community events', 'Traditional meals for temple gatherings and community celebrations.', 'temples-community-events.webp', 74],
-  ['Schools & college events', 'Crowd-friendly meals prepared for school and college functions.', 'schools-college-events.webp', 66],
-  ['Any occasion', 'Tell us the date and the number of guests. We handle the rest.', 'any-occasion.webp', 70],
+  ['Weddings', 'Breakfast and dinner for the whole family and guests.', 'weddings', 70],
+  ['Family functions', 'Birthdays, baby showers and ear piercing ceremonies.', 'family-functions', 76],
+  ['Festivals', 'Pongal, Deepavali and temple events cooked in bulk.', 'festivals', 64],
+  ['Housewarming', 'Fresh, hot food delivered to your doorstep in Madurai.', 'house-warming', 72],
+  ['Corporate events', 'Fresh meals prepared in bulk for meetings, teams and workplace events.', 'corporate-events', 70],
+  ['Temples & community events', 'Traditional meals for temple gatherings and community celebrations.', 'temples-community-events', 74],
+  ['Schools & college events', 'Crowd-friendly meals prepared for school and college functions.', 'schools-college-events', 66],
+  ['Any occasion', 'Tell us the date and the number of guests. We handle the rest.', 'any-occasion', 70],
 ];
 
 const isUnknownPath = () => {
@@ -239,7 +239,7 @@ export default function App() {
               <div className="owner-frame">
                 <figure className="owner-photo">
                   <div className="photo-crop">
-                    <SmartImage src="/images/mess-owner.png" alt="Placeholder for a portrait of the owner of Annapoorani Mess" loading="lazy" decoding="async" />
+                    <SmartImage src="/images/mess-owner.jpg" alt="Placeholder for a portrait of the owner of Annapoorani Mess" loading="lazy" decoding="async" />
                     <span className="owner-name">Ramakrishnan</span>
                   </div>
                   <figcaption>THE OWNER · ANNAPOORANI MESS</figcaption>
@@ -282,9 +282,9 @@ export default function App() {
                 <span className="menu-title-mask menu-title-second"><em><span className="menu-title-word">fresh</span>{' '}<span className="menu-title-word">each</span>{' '}<span className="menu-title-word">time.</span></em></span>
               </h2>
               <div className="meals">
-                <Meal title="Breakfast" hours="7:45 AM – 10:30 AM" image="breakfast.png"
+                <Meal title="Breakfast" hours="7:45 AM – 10:30 AM" image="breakfast"
                   items={[["Idly", "Steamed rice-lentil cakes with hot sambar & chutneys."], ["Dosa", "Crisp golden crepe roasted fresh off the griddle."], ["Poori", "Puffed whole-wheat bread with spiced potato masala."], ["Pongal", "Ghee rice & moong dal tempered with whole pepper."]]} />
-                <Meal title="Dinner" hours="7:45 PM – 10:30 PM" image="dinner.png"
+                <Meal title="Dinner" hours="7:45 PM – 10:30 PM" image="dinner"
                   items={[["Idly", "Soft evening batch steamed to order with sambar."], ["Dosa", "Crisp tiffin dosa with coconut & tomato chutneys."], ["Chapathi", "Hand-rolled whole-wheat flatbread served warm with homestyle vegetable kurma."]]} />
               </div>
             </div>
@@ -368,7 +368,7 @@ export default function App() {
                   <article className="occ" key={title} data-parallax={parallax}>
                     {hasImage ? (
                       <div className="occ-media">
-                        <SmartImage src={`/images/functions/${image}`} alt="" loading="lazy" decoding="async" />
+                        <SmartImage src={`/images/functions/${image}.jpg`} alt="" loading="lazy" decoding="async" />
                       </div>
                     ) : (
                       <div className="occ-media occ-placeholder" aria-label={`Image placeholder for ${title}`}>
@@ -505,8 +505,8 @@ function Meal({ title, hours, image, items }) {
   return (
     <article className="meal">
       <div className="meal-photo-placeholder" aria-label={`${title} image placeholder`}>
-        <SmartImage className="meal-photo" src={`/images/menu/${image}`} alt="" loading="lazy" decoding="async" onLoad={(event) => { event.currentTarget.nextElementSibling.hidden = true; }} onError={(event) => { event.currentTarget.hidden = true; }} />
-        <span className="meal-photo-filename">{image}</span>
+        <SmartImage className="meal-photo" src={`/images/menu/${image}.jpg`} alt="" loading="lazy" decoding="async" onLoad={(event) => { event.currentTarget.nextElementSibling.hidden = true; }} onError={(event) => { event.currentTarget.hidden = true; }} />
+        <span className="meal-photo-filename">{image}.jpg</span>
         <div className="meal-head">
           <div className="meal-title-mask"><h3>{title}</h3></div>
           <span className="meal-hours">
